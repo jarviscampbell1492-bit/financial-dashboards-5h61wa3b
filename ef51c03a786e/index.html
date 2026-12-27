@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B1020">
+<title>Financial Dashboards Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1020'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' stroke='%2310B981' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0B1020;--surface:#121930;--surface2:#172040;--line:#22305a;--text:#E8EDF7;--muted:#A3AEC6;--em:#10B981;--em2:#34D399;--gold:#E3C463;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;line-height:1.5;background-image:radial-gradient(1200px 500px at 80% -10%,rgba(16,185,129,.10),transparent 60%),radial-gradient(900px 400px at 0% 0%,rgba(227,196,99,.07),transparent 60%);background-repeat:no-repeat}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,#14213f,#0d1530);border:1px solid #2a3a6a}
+.logo svg{width:24px;height:24px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em;font-weight:700}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.refresh{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--em);color:#04140D;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 0 1px rgba(16,185,129,.4),0 6px 18px rgba(16,185,129,.25);transition:background .15s,transform .15s}
+.refresh:hover{background:var(--em2)}
+.refresh:active{transform:translateY(1px)}
+.refresh:focus-visible,.pill:focus-visible,#q:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{padding:26px 0 8px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 6px}
+.lede{color:var(--muted);margin:6px 0 0;max-width:820px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0 6px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kv{font-size:28px;font-weight:750;color:var(--em2);letter-spacing:-.01em}
+.kpi:nth-child(4) .kv{color:var(--gold)}
+.kv.small{font-size:16px;color:var(--text);padding:7px 0}
+.kl{color:var(--muted);font-size:12.5px;margin-top:2px}
+.controls{display:flex;flex-direction:column;gap:12px;margin:18px 0 6px}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+#q{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:16px;padding:13px 14px 13px 42px}
+#q::placeholder{color:#7f8ba6}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pill:hover{border-color:var(--c,var(--em));background:var(--surface2)}
+.pill.active{background:var(--c,var(--em));border-color:var(--c,var(--em));color:#06101f;font-weight:700}
+.pill[data-filter="all"].active,.pill[data-filter="local"].active{color:#04140D}
+.pill[data-filter="local"].active{background:var(--gold);border-color:var(--gold)}
+.pn{opacity:.8;font-size:12px;margin-left:4px}
+.status{color:var(--muted);font-size:13px;min-height:20px;margin:6px 0 0}
+main{padding-bottom:40px}
+.sec{margin-top:30px}
+.sechead{display:flex;align-items:center;gap:10px}
+.sechead h2{font-size:19px;margin:0;display:flex;align-items:center;gap:10px}
+.bar{width:5px;height:22px;border-radius:3px;background:var(--c);display:inline-block}
+.count{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--surface)}
+.secblurb{color:var(--muted);font-size:14px;margin:4px 0 14px 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,transparent)}
+.sec .card::before{background:var(--c)}
+.card.live:hover{transform:translateY(-3px);border-color:var(--em);box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 1px rgba(16,185,129,.25);background:var(--surface2)}
+.card.local{background:#0f152a;border-style:dashed}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.live-b{color:#6EE7B7;background:rgba(16,185,129,.13);border:1px solid rgba(16,185,129,.4)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 8px var(--em)}
+.loc-b{color:var(--gold);background:rgba(227,196,99,.10);border:1px solid rgba(227,196,99,.4)}
+.off-b{color:#FCA5A5;background:rgba(248,113,113,.10);border:1px solid rgba(248,113,113,.4)}
+.tag{font-size:11.5px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;padding:2px 8px}
+.card h3{margin:0;font-size:16.5px;line-height:1.3;font-weight:650}
+.card p{margin:0;color:#B9C3D8;font-size:14px;flex:1}
+.foot{margin-top:4px}
+.open{color:var(--em2);font-weight:650;font-size:14px}
+.note{display:block;color:#C9D1E3;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0b1124;border:1px solid var(--line);border-radius:8px;padding:6px 8px;word-break:break-word}
+.hidden{display:none !important}
+.empty{display:none;margin:30px 0;padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+.empty.show{display:block}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padding:18px 0 30px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi.wide{grid-column:span 2}}
+@media (max-width:520px){
+ .wrap{padding:0 14px}
+ h1{font-size:18px} .sub{font-size:12px}
+ .logo{width:34px;height:34px}
+ .refresh{padding:9px 12px;font-size:14px}
+ .kv{font-size:24px}
+ .grid{grid-template-columns:1fr}
+ .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+ .pill{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important}.card.live:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 23l7-8 5 4 10-12" stroke="#10B981" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 7h6v6" stroke="#E3C463" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><h1>Financial Dashboards Hub</h1><p class="sub">Markets · Options · Equities · Crypto · Research</p></div>
+    </div>
+    <button class="refresh" id="refresh" type="button" onclick="window.location.reload()" aria-label="Refresh page"><span aria-hidden="true">↻</span> Refresh</button>
+  </div>
+</header>
+<div class="wrap hero">
+  <p class="eyebrow">Main hub</p>
+  <p class="lede">Every financial, market, options, equities, crypto and tracker dashboard in one place. Live web links open in a new tab; dashboards that only exist locally are listed under Local / Mac Desks.</p>
+  <div class="kpis">
+<div class="kpi"><div class="kv">81</div><div class="kl">Total Financial Dashboards</div></div>
+<div class="kpi"><div class="kv">52</div><div class="kl">Live Web Links</div></div>
+<div class="kpi"><div class="kv">5</div><div class="kl">Categories</div></div>
+<div class="kpi"><div class="kv">29</div><div class="kl">Local / Mac Desks</div></div><div class="kpi wide"><div class="kv small">Dec 27, 2026, 1:20 PM CT</div><div class="kl">Last Updated</div></div>
+  </div>
+  <div class="controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search by title, ticker, category or keyword (e.g. XRP, HRTX, options, WLFI)" aria-label="Search dashboards" autocomplete="off">
+    </div>
+    <div class="pills" role="group" aria-label="Filter by category">
+      <button class="pill active" data-filter="all" aria-pressed="true">All <span class="pn">81</span></button><button class="pill" data-filter="markets" aria-pressed="false" style="--c:#38BDF8">Markets, Macro &amp; Scanners <span class="pn">13</span></button><button class="pill" data-filter="options" aria-pressed="false" style="--c:#A78BFA">Options &amp; Active Trading Desks <span class="pn">5</span></button><button class="pill" data-filter="equities" aria-pressed="false" style="--c:#F59E0B">Equities &amp; Company Surveillance <span class="pn">26</span></button><button class="pill" data-filter="crypto" aria-pressed="false" style="--c:#10B981">Crypto, XRP &amp; Digital Assets <span class="pn">31</span></button><button class="pill" data-filter="research" aria-pressed="false" style="--c:#E3C463">Financial &amp; Economic Research <span class="pn">6</span></button><button class="pill" data-filter="local" aria-pressed="false">Local / Mac Desks <span class="pn">29</span></button>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </div>
+</div>
+<main class="wrap">
+<section class="sec" data-sec="markets" style="--c:#38BDF8">
+  <div class="sechead"><h2><span class="bar"></span>Markets, Macro &amp; Scanners</h2><span class="count" data-count>7</span></div>
+  <p class="secblurb">Market-regime boards, stock and market-structure scanners, panic and legislation trackers.</p>
+  <div class="grid">
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/conviction-scanner/5956d046608c/" target="_blank" rel="noopener noreferrer" data-cat="markets" data-status="live" data-search="cvsc · conviction scanner scores us stocks for unusual positioning using public data. cvsc conviction stocks positioning markets, macro &amp; scanners ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>CVSC · Conviction Scanner</h3>
+  <p>Scores US stocks for unusual positioning using public data.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/market-structure-scanner-xbs42cor/1b7fb9e527da/" target="_blank" rel="noopener noreferrer" data-cat="markets" data-status="live" data-search="market structure scanner (snapshot) snapshot of the market-structure scanner across the covered tickers. market structure scan markets, macro &amp; scanners ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Market Structure Scanner (snapshot)</h3>
+  <p>Snapshot of the market-structure scanner across the covered tickers.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/combined-view-04b394k7/5c888d40b84b/" target="_blank" rel="noopener noreferrer" data-cat="markets" data-status="live" data-search="combined correlation view (private) private combined correlation view; allocations follow the approved plan. correlation allocations markets, macro &amp; scanners ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Combined Correlation View (private)</h3>
+  <p>Private combined correlation view; allocations follow the approved plan.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/global-tp-panic-tracker-9miudihh/404e3a52876f/" target="_blank" rel="noopener noreferrer" data-cat="markets" data-status="live" data-search="the global toilet paper panic tracker live worldwide panic-buying and shortage signals by country: staples, fuel, bank runs, currency and more. tp panic shortage bank runs markets, macro &amp; scanners ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>The Global Toilet Paper Panic Tracker</h3>
+  <p>Live worldwide panic-buying and shortage signals by country: staples, fuel, bank runs, currency and more.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/tp-panic-tracker-yb65pime/d1bcecd8a28c/" target="_blank" rel="noopener noreferrer" data-cat="markets" data-status="live" data-search="toilet paper panic tracker · disaster signal national early-warning board for hoarding, cash crunches, outages and disasters. tp panic cash crunch markets, macro &amp; scanners ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Toilet Paper Panic Tracker · Disaster Signal</h3>
+  <p>National early-warning board for hoarding, cash crunches, outages and disasters.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/robotaxi-tracker-4owsyg8b/aa8486efba3f/" target="_blank" rel="noopener noreferrer" data-cat="markets" data-status="live" data-search="robotaxi tracker tesla robotaxi and cybercab service tracker: where you can ride, what it costs, and the federal and state rules. tsla robotaxi cybercab markets, macro &amp; scanners ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Robotaxi Tracker</h3>
+  <p>Tesla Robotaxi and Cybercab service tracker: where you can ride, what it costs, and the federal and state rules.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/legislation-tracker-y7qkelfm/ba2d09df68b8/" target="_blank" rel="noopener noreferrer" data-cat="markets" data-status="live" data-search="capitol watch · bills on the move legislative intelligence for the 119th congress, with bill stages read from official action records. legislation congress bills financial markets, macro &amp; scanners ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Capitol Watch · Bills on the Move</h3>
+  <p>Legislative intelligence for the 119th Congress, with bill stages read from official action records.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+  </div>
+</section><section class="sec" data-sec="options" style="--c:#A78BFA">
+  <div class="sechead"><h2><span class="bar"></span>Options &amp; Active Trading Desks</h2><span class="count" data-count>2</span></div>
+  <p class="secblurb">Options dashboards, paper-trading desks and trading command pages.</p>
+  <div class="grid">
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/curious-finds-options-dashboard/0dd5957f18ad917acb639dd0b83275b7/" target="_blank" rel="noopener noreferrer" data-cat="options" data-status="live" data-search="options dashboard (options day) options-day dashboard with the day’s options setups, refreshed through the trading day. options day calls puts options &amp; active trading desks ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Options Dashboard (Options Day)</h3>
+  <p>Options-day dashboard with the day’s options setups, refreshed through the trading day.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-options-y3rg3d2r/6c825b954cf9/" target="_blank" rel="noopener noreferrer" data-cat="options" data-status="live" data-search="crypto options dashboard deribit btc/eth options: max pain, put/call, skew, expiry walls and iv term structure. crypto options deribit max pain iv options &amp; active trading desks ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Options Dashboard</h3>
+  <p>Deribit BTC/ETH options: max pain, put/call, skew, expiry walls and IV term structure.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+  </div>
+</section><section class="sec" data-sec="equities" style="--c:#F59E0B">
+  <div class="sechead"><h2><span class="bar"></span>Equities &amp; Company Surveillance</h2><span class="count" data-count>14</span></div>
+  <p class="secblurb">Company surveillance, deal trackers and ownership research (HRTX, HRMY, Scaramucci deals).</p>
+  <div class="grid">
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/hrtx-surveillance-dashboard/b571999d8d53/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtx surveillance dashboard (private board) heron therapeutics (hrtx) surveillance dashboard, private board. hrtx heron surveillance equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTX Surveillance Dashboard (private board)</h3>
+  <p>Heron Therapeutics (HRTX) surveillance dashboard, private board.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/hrtx-surveillance-dashboard/fed4c44938aa/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtx surveillance dashboard (public board) heron therapeutics (hrtx) surveillance dashboard, public board variant. hrtx heron surveillance public equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTX Surveillance Dashboard (public board)</h3>
+  <p>Heron Therapeutics (HRTX) surveillance dashboard, public board variant.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/hrtx-surveillance-o222ox2x/a200e8414562/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtx surveillance (snapshot site) scrubbed static snapshot of the hrtx surveillance dashboard. hrtx heron surveillance snapshot equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTX Surveillance (snapshot site)</h3>
+  <p>Scrubbed static snapshot of the HRTX surveillance dashboard.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/curious-finds-hrtxo/b05ae951a2dd/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtxo investigation hrtxo investigation site for heron therapeutics. hrtxo heron investigation equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTXO Investigation</h3>
+  <p>HRTXO investigation site for Heron Therapeutics.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/hrtx-chess-3hhtlvc7/34075256e6bb/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtx chess board chess-board view of the players and positions around hrtx. hrtx chess equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTX Chess Board</h3>
+  <p>Chess-board view of the players and positions around HRTX.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/hrtx-game-theory-wnx2nlid/6d40875234a1/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtx game theory game-theory board for hrtx players and likely moves. hrtx game theory equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTX Game Theory</h3>
+  <p>Game-theory board for HRTX players and likely moves.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/hercules-deal-spider-map-1ay5eu8t/6aa31cd26855/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hercules deal spider map spider map of the hercules deal and its connections to hrtx. hrtx hercules deal spider equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Hercules Deal Spider Map</h3>
+  <p>Spider map of the Hercules deal and its connections to HRTX.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/hrtx-anomaly-spider-wgk4k320/c928e60f1e55/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtx anomaly spider map spider map of hrtx market-structure anomalies. hrtx anomaly spider market structure equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTX Anomaly Spider Map</h3>
+  <p>Spider map of HRTX market-structure anomalies.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/mss-lab-296b11/dc22c469816a/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtx market structure anomaly trainer private trainer for spotting market-structure anomalies, using hrtx as the case study. hrtx anomaly trainer equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTX Market Structure Anomaly Trainer</h3>
+  <p>Private trainer for spotting market-structure anomalies, using HRTX as the case study.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/hrtx-trainer-video-xnxufbv6/5c5ba787110b/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtx as the trainer — training video market-structure training video with hrtx as the case study. hrtx trainer video equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTX as the Trainer — Training Video</h3>
+  <p>Market-structure training video with HRTX as the case study.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/hrtx-videos-feqw4h6f/57567efe749d/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrtx videos hrtx market-structure video library: anomaly explainers and red-flags review. hrtx videos equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRTX Videos</h3>
+  <p>HRTX market-structure video library: anomaly explainers and red-flags review.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/harmony-tracker-fpmzh93j/f59293f137dc/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="hrmy · harmony tracker surveillance dashboard for harmony biosciences (nasdaq: hrmy): quote, short interest, filings, flags and deal tracker. hrmy harmony surveillance equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>HRMY · Harmony Tracker</h3>
+  <p>Surveillance dashboard for Harmony Biosciences (Nasdaq: HRMY): quote, short interest, filings, flags and deal tracker.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/scaramucci-deals-k5sczcr4/116f09a624ca/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="scaramucci deal tracker deal tracker built from primary filings first (form d, n-port, 13f-hr, 8-k and court filings). scaramucci deals skybridge equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Scaramucci Deal Tracker</h3>
+  <p>Deal tracker built from primary filings first (Form D, N-PORT, 13F-HR, 8-K and court filings).</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/board-lookup-d9iixa79/747aa5c6196e/" target="_blank" rel="noopener noreferrer" data-cat="equities" data-status="live" data-search="board &amp; ownership dossier board and ownership research from public sec edgar filings and wikidata. board lookup ownership sec 13f insider equities &amp; company surveillance ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Board &amp; Ownership Dossier</h3>
+  <p>Board and ownership research from public SEC EDGAR filings and Wikidata.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+  </div>
+</section><section class="sec" data-sec="crypto" style="--c:#10B981">
+  <div class="sechead"><h2><span class="bar"></span>Crypto, XRP &amp; Digital Assets</h2><span class="count" data-count>24</span></div>
+  <p class="secblurb">XRP / XRPN boards, the crypto suite, WLFI, meme coins, order-book surveillance and Prosperos.</p>
+  <div class="grid">
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/xrp-hub-gfmxd3ft/c40a5d068bbc/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="xrp command center hub of the xrp/xrpn boards, plus an industry chess board, a sourced map and a read-only desk. xrp xrpn hub command center crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>XRP Command Center</h3>
+  <p>Hub of the XRP/XRPN boards, plus an industry chess board, a sourced map and a read-only desk.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/xrp-spider-map-m7t2w0yt/c97da0017892/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="xrp spider map sourced map of documented connections among ripple, xrp and related parties. xrp ripple spider crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>XRP Spider Map</h3>
+  <p>Sourced map of documented connections among Ripple, XRP and related parties.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/curious-finds-xrp-chess-board/739fda3c8147/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="the xrp chess board the xrp industry cast as a chess game: ripple and allies against rivals and former adversaries. xrp chess crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>The XRP Chess Board</h3>
+  <p>The XRP industry cast as a chess game: Ripple and allies against rivals and former adversaries.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/curious-minds-xrp/f0294994d603/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="xrp: where the story connects interactive, sourced map of xrp: origins, how the xrp ledger works, and ripple. xrp xrpl story crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>XRP: Where the Story Connects</h3>
+  <p>Interactive, sourced map of XRP: origins, how the XRP Ledger works, and Ripple.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/xrpn-spider-map-9ccqqzms/70f855bfef25/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="xrpn spider map sourced map of evernorth and the xrpn voting camps. xrpn evernorth spider crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>XRPN Spider Map</h3>
+  <p>Sourced map of Evernorth and the XRPN voting camps.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/xrpn-chess-board-4mp3vrr6/6d74eaadd34b/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="xrpn chess board chess-board view of the xrpn treasury overhang. xrpn chess crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>XRPN Chess Board</h3>
+  <p>Chess-board view of the XRPN treasury overhang.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/xrpn-game-theory-b9h1qmq1/3599d3e6d2ab/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="xrpn game theory 12-month game-theory board: who sells, who holds. xrpn game theory crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>XRPN Game Theory</h3>
+  <p>12-month game-theory board: who sells, who holds.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/xrpn-short-scoreboard-2z5zfmrh/7a847d4459e1/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="xrpn short scoreboard short-interest and borrow scoreboard for xrpn, with sources and as-of dates. xrpn short borrow crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>XRPN Short Scoreboard</h3>
+  <p>Short-interest and borrow scoreboard for XRPN, with sources and as-of dates.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/xrpl-lending-vote-c17e73/1f57f051e8b1/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="operation ledger credit — xrpl lending amendments xrpl validator votes on the lending amendments. xrpl validator lending amendments crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Operation Ledger Credit — XRPL Lending Amendments</h3>
+  <p>XRPL validator votes on the lending amendments.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-affiliate-dashboard/ac9c0f505273/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto &amp; crypto stocks: markets + affiliate programs crypto market, crypto stocks and etfs, and exchange affiliate programs. crypto affiliate btc eth stocks etf crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto &amp; Crypto Stocks: Markets + Affiliate Programs</h3>
+  <p>Crypto market, crypto stocks and ETFs, and exchange affiliate programs.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/wlfi-company-tracker-1637c2kp/c91819447284/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="world liberty financial company tracker market and on-chain tracker for world liberty financial. wlfi world liberty financial crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>World Liberty Financial Company Tracker</h3>
+  <p>Market and on-chain tracker for World Liberty Financial.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-suite-index-e3xf9tsi/91a3ada97d11/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto suite (index) index of the crypto suite dashboards. crypto suite index crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Suite (index)</h3>
+  <p>Index of the crypto suite dashboards.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-ballpark-92p5b8bt/cee6ef3599ae/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto ballpark · live watch baseball-format live watch board for coins. crypto ballpark watch crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Ballpark · Live Watch</h3>
+  <p>Baseball-format live watch board for coins.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-conviction-wskiao81/f9b2e3e7f2fd/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto conviction research queue, pattern recognition and ranked crypto setups. crypto conviction scanner crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Conviction</h3>
+  <p>Research queue, pattern recognition and ranked crypto setups.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-follow-money-orxjfedn/c9a3e870ec42/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto follow the money spot etf flows, corporate treasury holdings and stablecoin mint/burn. crypto etf flows stablecoin treasury crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Follow the Money</h3>
+  <p>Spot ETF flows, corporate treasury holdings and stablecoin mint/burn.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-squeeze-grader-7gupiajd/6a6c64c92eb0/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto squeeze grader grades coins from running smooth to squeeze-prone: funding, open interest, liquidations and long/short ratio. crypto squeeze funding crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Squeeze Grader</h3>
+  <p>Grades coins from running smooth to squeeze-prone: funding, open interest, liquidations and long/short ratio.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-chess-board-aghwp7ae/84d0b9294a07/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto chess board / game theory players and their likely moves around the next key crypto event. crypto chess game theory crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Chess Board / Game Theory</h3>
+  <p>Players and their likely moves around the next key crypto event.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-spider-map-vhzozij5/50b1eb48ce02/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto whale &amp; entity spider map exchanges, etf issuers, treasuries, market makers and foundations linked by cited relationships. crypto whale entity spider crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Whale &amp; Entity Spider Map</h3>
+  <p>Exchanges, ETF issuers, treasuries, market makers and foundations linked by cited relationships.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-capitol-watch-bmga6q0n/e32199e6e8a2/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto capitol watch crypto legislation and sec/cftc/congress actions with primary-source links. crypto legislation sec cftc crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Capitol Watch</h3>
+  <p>Crypto legislation and SEC/CFTC/Congress actions with primary-source links.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-liq-monitor-8llbco2b/8afbbcde81f9/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="crypto short &amp; liquidation monitor btc, eth, sol and top coins by open interest: funding, liquidations, basis and flags. crypto liquidation short funding crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Short &amp; Liquidation Monitor</h3>
+  <p>BTC, ETH, SOL and top coins by open interest: funding, liquidations, basis and flags.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/fake-liquidity-dealer-7was19hq/518f4f6fac9a/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="fake liquidity dealer — order-book surveillance hud order-book surveillance hud flagging walls, layering and disappearing liquidity on crypto books. fake liquidity dealer order book spoofing meme crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Fake Liquidity Dealer — Order-Book Surveillance HUD</h3>
+  <p>Order-book surveillance HUD flagging walls, layering and disappearing liquidity on crypto books.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/fake-liquidity-dealer-7was19hq/518f4f6fac9a/daytrading.html" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="fake liquidity dealer — day-trading &amp; multi-timeframe hud day-trading view with multi-timeframe order-book and liquidity context. fake liquidity day trading multi timeframe crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Fake Liquidity Dealer — Day-Trading &amp; Multi-Timeframe HUD</h3>
+  <p>Day-trading view with multi-timeframe order-book and liquidity context.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/prosperos-mission-aalmkbwt/72ac6b489ef7/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="mission status · prosperos prosperos mission status monitor. prosperos nft mission crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Mission Status · Prosperos</h3>
+  <p>Prosperos mission status monitor.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/prosperos-mission-aalmkbwt/72ac6b489ef7/store/" target="_blank" rel="noopener noreferrer" data-cat="crypto" data-status="live" data-search="field notes · prosperos (store) prosperos field notes catalog on base. prosperos nft field notes base store crypto, xrp &amp; digital assets ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Field Notes · Prosperos (store)</h3>
+  <p>Prosperos Field Notes catalog on Base.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+  </div>
+</section><section class="sec" data-sec="research" style="--c:#E3C463">
+  <div class="sechead"><h2><span class="bar"></span>Financial &amp; Economic Research</h2><span class="count" data-count>5</span></div>
+  <p class="secblurb">Monetary history, the Federal Reserve, crypto governance and money-flow research.</p>
+  <div class="grid">
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/jekyll-island-pyexhley/d9750a2d04f5/" target="_blank" rel="noopener noreferrer" data-cat="research" data-status="live" data-search="jekyll island: whales, wanderer, millionaires and the fed the georgia island where the 1910 meeting that led to the federal reserve was planned, set in the island’s wider history. jekyll island federal reserve central banking financial &amp; economic research ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Jekyll Island: Whales, Wanderer, Millionaires and the Fed</h3>
+  <p>The Georgia island where the 1910 meeting that led to the Federal Reserve was planned, set in the island’s wider history.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/curious-finds-overlooked-incidents-5bow5bip/c9288b1e2a2d/nixon-gold-1971/" target="_blank" rel="noopener noreferrer" data-cat="research" data-status="live" data-search="nixon closes the gold window (1971) overlooked incidents page on the end of dollar-gold convertibility in 1971. gold standard dollar bretton woods monetary financial &amp; economic research ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Nixon Closes the Gold Window (1971)</h3>
+  <p>Overlooked Incidents page on the end of dollar-gold convertibility in 1971.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/crypto-powers-and-dominion-x9esed92/b40ef172fd37/" target="_blank" rel="noopener noreferrer" data-cat="research" data-status="live" data-search="crypto powers and dominion who governs u.s. crypto markets: the sec, cftc, bank regulators, treasury and the genius stablecoin law. crypto regulation sec cftc stablecoin genius financial &amp; economic research ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Crypto Powers and Dominion</h3>
+  <p>Who governs U.S. crypto markets: the SEC, CFTC, bank regulators, Treasury and the GENIUS stablecoin law.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/follow-the-money-llwg4s5x/c7d7ab7f3379/" target="_blank" rel="noopener noreferrer" data-cat="research" data-status="live" data-search="follow the money federal dollars by state and county, money to members of congress, lobbyists and foreign agents. federal spending lobbying money financial &amp; economic research ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Follow the Money</h3>
+  <p>Federal dollars by state and county, money to members of Congress, lobbyists and foreign agents.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+<a class="card live" href="https://jarviscampbell1492-bit.github.io/political-influence-9bimjxnj/523af8380aee/" target="_blank" rel="noopener noreferrer" data-cat="research" data-status="live" data-search="political influence: who funds america’s candidates source-first map of money in the 2026 federal elections from fec filings. fec campaign finance donors financial &amp; economic research ">
+  <div class="top"><span class="badge live-b"><span class="dot"></span>Live</span></div>
+  <h3>Political Influence: Who Funds America’s Candidates</h3>
+  <p>Source-first map of money in the 2026 federal elections from FEC filings.</p>
+  <div class="foot"><span class="open">Open dashboard <span aria-hidden="true">↗</span></span></div>
+</a>
+  </div>
+</section><section class="sec local-sec" data-sec="local" style="--c:#94A3B8">
+  <div class="sechead"><h2><span class="bar"></span>Local / Mac Desks</h2><span class="count" data-count>29</span></div>
+  <p class="secblurb">Dashboards that live on the Mac, a local server, or the assistant box, plus tunnels that are currently offline. They have no public web link, so they are listed here with their location instead of a link.</p>
+  <div class="grid">
+<div class="card local" data-cat="markets" data-status="local" data-search="market storms market-regime board comparing digital assets with stocks and with their etfs: risk-on/off regime, alerts and divergence events. market storms regime correlation btc miners markets, macro &amp; scanners mac: ~/dashboards/crypto_equity_correlation/dashboard.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#38BDF8">Markets, Macro &amp; Scanners</span></div>
+  <h3>Market Storms</h3>
+  <p>Market-regime board comparing digital assets with stocks and with their ETFs: risk-on/off regime, alerts and divergence events.</p>
+  <div class="foot"><span class="note">Mac: ~/Dashboards/Crypto_Equity_Correlation/dashboard.html</span></div>
+</div>
+<div class="card local" data-cat="markets" data-status="local" data-search="swing scanner — track record track record of the weekly swing scanner picks: hit rate, returns and expectancy. swing scanner picks markets, macro &amp; scanners mac: ~/desktop/projects/swing_scanner/track record.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#38BDF8">Markets, Macro &amp; Scanners</span></div>
+  <h3>Swing Scanner — Track Record</h3>
+  <p>Track record of the weekly swing scanner picks: hit rate, returns and expectancy.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/Projects/Swing_Scanner/Track Record.html</span></div>
+</div>
+<div class="card local" data-cat="markets" data-status="local" data-search="naked short scanner scanner for naked-short and settlement-failure patterns. naked short ftd scanner markets, macro &amp; scanners mac local server, port 8792 (~/naked-short-scanner). its public tunnel currently returns 404.">
+  <div class="top"><span class="badge off-b">Offline · Local</span><span class="tag" style="--c:#38BDF8">Markets, Macro &amp; Scanners</span></div>
+  <h3>Naked Short Scanner</h3>
+  <p>Scanner for naked-short and settlement-failure patterns.</p>
+  <div class="foot"><span class="note">Mac local server, port 8792 (~/naked-short-scanner). Its public tunnel currently returns 404.</span></div>
+</div>
+<div class="card local" data-cat="markets" data-status="local" data-search="hal&#x27;s market structure read-only live market-structure dashboard with movers and structure views. hal market structure movers markets, macro &amp; scanners local read-only server, port 8787 (localhost only; never published).">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#38BDF8">Markets, Macro &amp; Scanners</span></div>
+  <h3>Hal&#x27;s Market Structure</h3>
+  <p>Read-only live market-structure dashboard with movers and structure views.</p>
+  <div class="foot"><span class="note">Local read-only server, port 8787 (localhost only; never published).</span></div>
+</div>
+<div class="card local" data-cat="markets" data-status="local" data-search="crypto → stocks transfer correlation and lead-lag study of crypto moves flowing into crypto-linked stocks. crypto stocks correlation lead lag markets, macro &amp; scanners assistant box: /workspace/dashboards/crypto_stocks_transfer/index.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#38BDF8">Markets, Macro &amp; Scanners</span></div>
+  <h3>Crypto → Stocks Transfer</h3>
+  <p>Correlation and lead-lag study of crypto moves flowing into crypto-linked stocks.</p>
+  <div class="foot"><span class="note">Assistant box: /workspace/dashboards/crypto_stocks_transfer/index.html</span></div>
+</div>
+<div class="card local" data-cat="markets" data-status="local" data-search="pick performance tracker tracks simulated stock picks and scores outcomes, criterion success rates and weights. picks performance conviction ten markets, macro &amp; scanners assistant box: /workspace/pick-tracker/tracker.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#38BDF8">Markets, Macro &amp; Scanners</span></div>
+  <h3>Pick Performance Tracker</h3>
+  <p>Tracks simulated stock picks and scores outcomes, criterion success rates and weights.</p>
+  <div class="foot"><span class="note">Assistant box: /workspace/pick-tracker/tracker.html</span></div>
+</div>
+<div class="card local" data-cat="options" data-status="local" data-search="trading command center local trading command center page. trading desk command options &amp; active trading desks mac: ~/desktop/trading_and_markets/trading_command_center.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#A78BFA">Options &amp; Active Trading Desks</span></div>
+  <h3>Trading Command Center</h3>
+  <p>Local trading command center page.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/Trading_and_Markets/Trading_Command_Center.html</span></div>
+</div>
+<div class="card local" data-cat="options" data-status="local" data-search="marketos — paper dashboard paper-trading dashboard for marketos (simulation only, no live trades). marketos paper trading simulation options &amp; active trading desks assistant box: /workspace/market-os/dashboard/index.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#A78BFA">Options &amp; Active Trading Desks</span></div>
+  <h3>MarketOS — Paper Dashboard</h3>
+  <p>Paper-trading dashboard for MarketOS (simulation only, no live trades).</p>
+  <div class="foot"><span class="note">Assistant box: /workspace/market-os/dashboard/index.html</span></div>
+</div>
+<div class="card local" data-cat="options" data-status="local" data-search="market report — thu oct 8, 2026 local daily market report. market report options &amp; active trading desks mac: ~/desktop/trading_and_markets/market_report_oct8_2026.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#A78BFA">Options &amp; Active Trading Desks</span></div>
+  <h3>Market Report — Thu Oct 8, 2026</h3>
+  <p>Local daily market report.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/Trading_and_Markets/Market_Report_Oct8_2026.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtx live dashboard live hrtx dashboard served locally on the mac. hrtx live equities &amp; company surveillance mac local server, port 8790.">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTX Live Dashboard</h3>
+  <p>Live HRTX dashboard served locally on the Mac.</p>
+  <div class="foot"><span class="note">Mac local server, port 8790.</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtx lite lite view of the live hrtx dashboard. hrtx lite equities &amp; company surveillance mac local server, port 8790 (lite view).">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTX Lite</h3>
+  <p>Lite view of the live HRTX dashboard.</p>
+  <div class="foot"><span class="note">Mac local server, port 8790 (lite view).</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtx surveillance dashboard (mac copy) current local copy of the hrtx surveillance dashboard. hrtx surveillance local equities &amp; company surveillance mac: ~/desktop/heron_therapeutics/dashboard/dashboard.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTX Surveillance Dashboard (Mac copy)</h3>
+  <p>Current local copy of the HRTX surveillance dashboard.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/Heron_Therapeutics/Dashboard/dashboard.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtx 5-yr timeline (private) private five-year timeline for hrtx. hrtx timeline equities &amp; company surveillance mac: ~/desktop/heron_therapeutics/dashboard/hrtx_5yr_timeline.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTX 5-yr Timeline (private)</h3>
+  <p>Private five-year timeline for HRTX.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/Heron_Therapeutics/Dashboard/HRTX_5yr_Timeline.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtx market structure investigation simulator private simulator for hrtx market-structure investigations. hrtx simulator equities &amp; company surveillance mac: ~/desktop/heron_therapeutics/dashboard/hrtx_investigation_simulator.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTX Market Structure Investigation Simulator</h3>
+  <p>Private simulator for HRTX market-structure investigations.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/Heron_Therapeutics/Dashboard/HRTX_Investigation_Simulator.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtx live deal-day (private) private live deal-day board for hrtx. hrtx deal day equities &amp; company surveillance mac: ~/desktop/heron_therapeutics/live/hrtx_live_dealday.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTX Live Deal-Day (private)</h3>
+  <p>Private live deal-day board for HRTX.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/Heron_Therapeutics/Live/HRTX_Live_DealDay.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtxo investigation – spider dashboard spider dashboard for the hrtxo investigation. hrtxo spider equities &amp; company surveillance mac: ~/desktop/heron_therapeutics/charts/hrtxo_spider.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTXO Investigation – Spider Dashboard</h3>
+  <p>Spider dashboard for the HRTXO investigation.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/Heron_Therapeutics/Charts/HRTXO_Spider.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtxo — 10-year correlation timeline ten-year correlation timeline study for hrtxo. hrtxo correlation timeline equities &amp; company surveillance mac: ~/desktop/heron_therapeutics/studies/hrtxo_10yr/hrtxo_10yr_timeline.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTXO — 10-Year Correlation Timeline</h3>
+  <p>Ten-year correlation timeline study for HRTXO.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/Heron_Therapeutics/Studies/HRTXO_10yr/HRTXO_10yr_Timeline.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtxo dashboard (snapshot) local snapshot of the hrtxo dashboard. hrtxo snapshot equities &amp; company surveillance mac: ~/desktop/hrtxo_dashboard.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTXO Dashboard (snapshot)</h3>
+  <p>Local snapshot of the HRTXO dashboard.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/HRTXO_Dashboard.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtxo timeline — heron therapeutics local hrtxo timeline for heron therapeutics. hrtxo timeline equities &amp; company surveillance mac: ~/desktop/hrtxo_timeline.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTXO Timeline — Heron Therapeutics</h3>
+  <p>Local HRTXO timeline for Heron Therapeutics.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/HRTXO_Timeline.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="dd site local due-diligence site for the hrtx research. hrtx due diligence dd equities &amp; company surveillance mac: ~/desktop/dd site.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>DD Site</h3>
+  <p>Local due-diligence site for the HRTX research.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/DD Site.html</span></div>
+</div>
+<div class="card local" data-cat="equities" data-status="local" data-search="hrtx market structure scan market-structure scan for heron therapeutics (hrtx). hrtx market structure scan equities &amp; company surveillance mac: ~/dashboards/hrtx_market_structure/dashboard.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#F59E0B">Equities &amp; Company Surveillance</span></div>
+  <h3>HRTX Market Structure Scan</h3>
+  <p>Market-structure scan for Heron Therapeutics (HRTX).</p>
+  <div class="foot"><span class="note">Mac: ~/Dashboards/HRTX_Market_Structure/dashboard.html</span></div>
+</div>
+<div class="card local" data-cat="crypto" data-status="local" data-search="xrp &amp; ripple · live (xrp desk) live xrp and ripple desk dashboard. xrp ripple live desk crypto, xrp &amp; digital assets mac local server, port 8788 (~/hal-live-desk/xrp_dashboard). its public tunnel currently returns 404.">
+  <div class="top"><span class="badge off-b">Offline · Local</span><span class="tag" style="--c:#10B981">Crypto, XRP &amp; Digital Assets</span></div>
+  <h3>XRP &amp; Ripple · Live (XRP desk)</h3>
+  <p>Live XRP and Ripple desk dashboard.</p>
+  <div class="foot"><span class="note">Mac local server, port 8788 (~/hal-live-desk/xrp_dashboard). Its public tunnel currently returns 404.</span></div>
+</div>
+<div class="card local" data-cat="crypto" data-status="local" data-search="xrp lite compact live xrp price and usage view. xrp lite crypto, xrp &amp; digital assets local file: /workspace/xrp-lite/lite.html (assistant box).">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#10B981">Crypto, XRP &amp; Digital Assets</span></div>
+  <h3>XRP Lite</h3>
+  <p>Compact live XRP price and usage view.</p>
+  <div class="foot"><span class="note">Local file: /workspace/xrp-lite/lite.html (assistant box).</span></div>
+</div>
+<div class="card local" data-cat="crypto" data-status="local" data-search="xrpn anomaly spider map anomaly spider map for xrpn. xrpn anomaly spider crypto, xrp &amp; digital assets mac: ~/desktop/xrpn/dashboards/xrpn anomaly spider map/index.html. its live tunnel currently returns 404.">
+  <div class="top"><span class="badge off-b">Offline · Local</span><span class="tag" style="--c:#10B981">Crypto, XRP &amp; Digital Assets</span></div>
+  <h3>XRPN Anomaly Spider Map</h3>
+  <p>Anomaly spider map for XRPN.</p>
+  <div class="foot"><span class="note">Mac: ~/Desktop/XRPN/Dashboards/XRPN Anomaly Spider Map/index.html. Its live tunnel currently returns 404.</span></div>
+</div>
+<div class="card local" data-cat="crypto" data-status="local" data-search="xrpn · evernorth holdings local xrpn / evernorth holdings dashboard. xrpn evernorth crypto, xrp &amp; digital assets assistant box: /workspace/xrpn_dashboard/static/index.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#10B981">Crypto, XRP &amp; Digital Assets</span></div>
+  <h3>XRPN · Evernorth Holdings</h3>
+  <p>Local XRPN / Evernorth Holdings dashboard.</p>
+  <div class="foot"><span class="note">Assistant box: /workspace/xrpn_dashboard/static/index.html</span></div>
+</div>
+<div class="card local" data-cat="crypto" data-status="local" data-search="meme coin heat map watch-only meme coin heat map by momentum, chain, venue/dex and tier. meme coin memebot heat map dex crypto, xrp &amp; digital assets assistant box: /workspace/meme_coin_heat_map/meme_coin_heat_map.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#10B981">Crypto, XRP &amp; Digital Assets</span></div>
+  <h3>Meme Coin Heat Map</h3>
+  <p>Watch-only meme coin heat map by momentum, chain, venue/DEX and tier.</p>
+  <div class="foot"><span class="note">Assistant box: /workspace/meme_coin_heat_map/meme_coin_heat_map.html</span></div>
+</div>
+<div class="card local" data-cat="crypto" data-status="local" data-search="prosperos control panel control panel for prosperos (approve, pause, emergency stop). prosperos control crypto, xrp &amp; digital assets mac local server, port 8799. password-protected; not linked.">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#10B981">Crypto, XRP &amp; Digital Assets</span></div>
+  <h3>Prosperos Control Panel</h3>
+  <p>Control panel for Prosperos (approve, pause, emergency stop).</p>
+  <div class="foot"><span class="note">Mac local server, port 8799. Password-protected; not linked.</span></div>
+</div>
+<div class="card local" data-cat="crypto" data-status="local" data-search="prosperos activity feed prosperos activity feed. prosperos activity feed nft crypto, xrp &amp; digital assets tunnel-served feed; the tunnel currently returns 404.">
+  <div class="top"><span class="badge off-b">Offline · Local</span><span class="tag" style="--c:#10B981">Crypto, XRP &amp; Digital Assets</span></div>
+  <h3>Prosperos Activity Feed</h3>
+  <p>Prosperos activity feed.</p>
+  <div class="foot"><span class="note">Tunnel-served feed; the tunnel currently returns 404.</span></div>
+</div>
+<div class="card local" data-cat="research" data-status="local" data-search="dark money radar · mission briefing hud board of public-source dark-money trackers. dark money political spending financial &amp; economic research assistant box: /workspace/dark-money-radar/index.html">
+  <div class="top"><span class="badge loc-b">Local / Mac</span><span class="tag" style="--c:#E3C463">Financial &amp; Economic Research</span></div>
+  <h3>Dark Money Radar · Mission Briefing</h3>
+  <p>HUD board of public-source dark-money trackers.</p>
+  <div class="foot"><span class="note">Assistant box: /workspace/dark-money-radar/index.html</span></div>
+</div>
+  </div>
+</section>
+  <div class="empty" id="empty">No dashboards match this search.</div>
+</main>
+<footer><div class="wrap">Unlisted hub · links checked Dec 27, 2026, 1:20 PM CT · research only, not financial advice.</div></footer>
+<script>
+(function(){
+  var q=document.getElementById('q'), pills=[].slice.call(document.querySelectorAll('.pill')), secs=[].slice.call(document.querySelectorAll('.sec'));
+  var status=document.getElementById('status'), empty=document.getElementById('empty'), filter='all';
+  function apply(){
+    var term=q.value.trim().toLowerCase(), words=term?term.split(/\s+/):[], shown=0;
+    secs.forEach(function(sec){
+      var vis=0;
+      [].slice.call(sec.querySelectorAll('.card')).forEach(function(card){
+        var okF = filter==='all' || (filter==='local' ? card.dataset.status==='local' : card.dataset.cat===filter);
+        var hay=card.dataset.search, okQ=words.every(function(w){return hay.indexOf(w)!==-1;});
+        var show=okF&&okQ; card.classList.toggle('hidden',!show); if(show) vis++;
+      });
+      sec.classList.toggle('hidden',vis===0);
+      var c=sec.querySelector('[data-count]'); if(c) c.textContent=vis;
+      shown+=vis;
+    });
+    empty.classList.toggle('show',shown===0);
+    status.textContent = (term||filter!=='all') ? ('Showing '+shown+' of 81 dashboards') : '';
+  }
+  q.addEventListener('input',apply);
+  pills.forEach(function(p){p.addEventListener('click',function(){
+    filter=p.dataset.filter;
+    pills.forEach(function(x){var a=x===p;x.classList.toggle('active',a);x.setAttribute('aria-pressed',a?'true':'false');});
+    apply();
+  });});
+  apply();
+})();
+<\/script>
+</body>
+</html>
